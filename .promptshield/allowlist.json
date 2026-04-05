@@ -1,0 +1,12 @@
+{
+  "global": [],
+  "patterns": [
+    "sk-test-.*"
+  ],
+  "files": [
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/__tests__/**",
+    "**/__mocks__/**"
+  ]
+}

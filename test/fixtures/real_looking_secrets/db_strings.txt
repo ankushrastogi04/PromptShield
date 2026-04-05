@@ -1,0 +1,4 @@
+DATABASE_URL=postgres://admin:supersecret@prod-db.internal.company.com:5432/production
+MONGO_URI=mongodb+srv://root:p4ssw0rd@cluster0.abc123.mongodb.net/mydb
+REDIS_URL=redis://:myredispassword@redis-host.internal:6379/0
+mysql://dbuser:secretpass@10.0.1.50:3306/customers

@@ -1,0 +1,121 @@
+{
+  "name": "promptshield",
+  "displayName": "PromptShield",
+  "description": "AI Interaction Firewall — Detects and sanitizes sensitive data before it reaches AI assistants",
+  "version": "1.0.0",
+  "publisher": "promptshield",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "keywords": [
+    "security",
+    "ai",
+    "secrets",
+    "copilot",
+    "firewall",
+    "pii",
+    "credentials"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "promptshield.scanDocument",
+        "title": "PromptShield: Scan Current Document"
+      },
+      {
+        "command": "promptshield.scanSelection",
+        "title": "PromptShield: Scan Selection"
+      },
+      {
+        "command": "promptshield.showDashboard",
+        "title": "PromptShield: Show Dashboard"
+      },
+      {
+        "command": "promptshield.showOnboarding",
+        "title": "PromptShield: Show Welcome"
+      },
+      {
+        "command": "promptshield.clearAllowlist",
+        "title": "PromptShield: Clear Allowlist"
+      },
+      {
+        "command": "promptshield.setProfile",
+        "title": "PromptShield: Set Policy Profile"
+      }
+    ],
+    "configuration": {
+      "title": "PromptShield",
+      "properties": {
+        "promptshield.profile": {
+          "type": "string",
+          "default": "personal",
+          "enum": [
+            "personal",
+            "team",
+            "enterprise"
+          ],
+          "description": "Policy profile to use"
+        },
+        "promptshield.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable PromptShield"
+        },
+        "promptshield.scanOnType": {
+          "type": "boolean",
+          "default": false,
+          "description": "Scan documents as you type"
+        },
+        "promptshield.scanClipboard": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan clipboard on copy"
+        },
+        "promptshield.minimumConfidence": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum confidence threshold for detections"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "promptshield.scanSelection",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorHasSelection"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTests.js",
+    "test:unit": "mocha --require ts-node/register 'test/**/*.test.ts'"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "mocha": "^10.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "@vscode/test-electron": "^2.3.8"
+  },
+  "dependencies": {}
+}

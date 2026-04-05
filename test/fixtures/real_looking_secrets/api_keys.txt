@@ -1,0 +1,6 @@
+// Fake API keys for testing (intentionally not real tokens)
+// NOTE: Stripe and HuggingFace tokens omitted to avoid GitHub push protection triggers.
+// Those patterns are tested inline in detection.test.ts instead.
+const openaiKey = "sk-proj-TESTONLY00000000000000000000000000000000000000000";
+const anthropicKey = "sk-ant-api03-TESTONLY0000000000000000000000000-TESTONLY0000000000000000000000000-TESTONLYtestonly00";
+const ghToken = "ghp_TESTONLY000000000000000000000000000000";

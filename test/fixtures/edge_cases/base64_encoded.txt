@@ -1,0 +1,3 @@
+// Base64 encoded secret
+const encoded = "QUtJQUlPU0ZPRE5ON0VYQU1QTEU=";
+// Decodes to: AKIAIOSFODNN7EXAMPLE

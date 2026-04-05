@@ -1,0 +1,10 @@
+{
+  "profile": "personal",
+  "overrides": {
+    "minimumConfidence": 0.5
+  },
+  "allowlist": {
+    "files": ["**/*.test.ts", "**/*.spec.ts"],
+    "patterns": ["sk-test-.*"]
+  }
+}

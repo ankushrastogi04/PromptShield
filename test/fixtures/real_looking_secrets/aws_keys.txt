@@ -1,0 +1,4 @@
+// Fake AWS credentials for testing
+const accessKey = "AKIAIOSFODNN7EXAMPLE";
+const secretKey = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY";
+aws_secret_access_key = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"

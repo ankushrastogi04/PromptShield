@@ -1,0 +1,448 @@
+Perfect. Let’s do this properly. I’ll give you three things in one go:
+	1.	Tight PRD (production-grade, not fluff)
+	2.	Technical architecture + file structure (build-ready)
+	3.	Claude Code execution prompt (step-by-step build instructions)
+
+⸻
+
+🧾 1. PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+Product Name (working)
+
+PromptShield (AI Interaction Firewall)
+
+⸻
+
+Problem Statement
+
+Developers increasingly use AI coding assistants such as GitHub Copilot, Claude Code, and OpenAI Codex.
+In doing so, they often unintentionally expose:
+	•	API keys
+	•	internal endpoints
+	•	credentials
+	•	PII
+	•	proprietary logic
+
+There is currently no real-time safety layer inside the IDE that prevents or mitigates this risk before data is shared.
+
+⸻
+
+Goal
+
+Build an IDE-native system that:
+	•	detects sensitive content
+	•	sanitizes it automatically
+	•	explains risk clearly
+	•	allows controlled overrides
+	•	tracks user decisions
+
+⸻
+
+Non-Goals (important)
+	•	Not a full DLP replacement
+	•	Not a repo scanner
+	•	Not dependent on cloud APIs (MVP must be local-first)
+
+⸻
+
+Target Users
+	•	Individual developers using AI assistants
+	•	Startups adopting AI coding tools
+	•	Enterprise engineering teams with compliance needs
+
+⸻
+
+Core Use Cases
+
+UC1. Safe Prompting
+
+Developer pastes code into an AI prompt → plugin detects sensitive data → suggests sanitized version → user chooses.
+
+UC2. Clipboard Protection
+
+Developer copies code → plugin checks → warns or offers sanitized copy.
+
+UC3. AI Invocation Intercept
+
+Developer triggers AI assistant → plugin inspects selected content → applies policy.
+
+⸻
+
+Core Features
+
+1. Detection Engine
+	•	Regex-based (MVP)
+	•	Entropy-based (V1)
+	•	Semantic detection (V2)
+
+2. Risk Scoring
+	•	Low / Medium / High
+	•	Based on:
+	•	type of data
+	•	confidence
+	•	context
+
+3. Sanitization Engine
+
+Transforms sensitive values while preserving usability.
+
+4. Intervention Layer
+	•	Allow
+	•	Sanitize & Send
+	•	Cancel
+	•	Require justification (high risk)
+
+5. Explanation Engine
+
+Explain what was detected and why it matters.
+
+6. Logging / Outcome Tracking
+	•	detection type
+	•	risk score
+	•	action taken
+	•	timestamp
+
+⸻
+
+UX Requirements
+
+High Risk
+	•	blocking modal
+	•	must choose action
+
+Medium Risk
+	•	confirmation modal
+
+Low Risk
+	•	non-blocking banner
+
+⸻
+
+Example UX
+
+⚠️ High Risk Detected
+
+Detected:
+- AWS Access Key
+- Internal API endpoint
+
+Risk: HIGH
+
+Recommended:
+Send sanitized version instead
+
+[Send Safe Version] [Allow Once] [Cancel]
+
+
+Success Metrics
+	•	% of prompts sanitized
+	•	% of high-risk exposures prevented
+	•	override rate
+	•	false positive rate
+	•	average response time (<50ms detection)
+
+⸻
+
+Constraints
+	•	must be fast (non-blocking)
+	•	must work offline
+	•	must not send raw code externally
+
+⸻
+
+🧱 2. TECHNICAL ARCHITECTURE
+
+High-Level Architecture
+
+VS Code Extension
+    │
+    ├── Detection Engine (local)
+    ├── Risk Engine
+    ├── Sanitization Engine
+    ├── Policy Engine
+    ├── UI Layer
+    └── Logging Engine
+
+
+
+Tech Stack
+	•	Language: TypeScript
+	•	IDE: VS Code Extension API
+	•	Storage: SQLite (better) or JSON (MVP)
+	•	Optional later: Rust module for performance
+
+⸻
+
+Project Structure
+
+promptshield/
+│
+├── src/
+│   ├── extension.ts
+│   ├── interceptors/
+│   │   ├── clipboardInterceptor.ts
+│   │   ├── commandInterceptor.ts
+│   │
+│   ├── detection/
+│   │   ├── regexDetector.ts
+│   │   ├── entropyDetector.ts
+│   │   ├── piiDetector.ts
+│   │
+│   ├── risk/
+│   │   ├── riskScorer.ts
+│   │
+│   ├── sanitization/
+│   │   ├── sanitizer.ts
+│   │
+│   ├── policy/
+│   │   ├── policyEngine.ts
+│   │
+│   ├── ui/
+│   │   ├── alertPanel.ts
+│   │   ├── modal.ts
+│   │
+│   ├── logging/
+│   │   ├── logger.ts
+│   │   ├── schema.ts
+│   │
+│   └── utils/
+│       ├── constants.ts
+│       ├── helpers.ts
+│
+├── package.json
+├── tsconfig.json
+└── README.md
+
+
+⸻
+
+Detection Rules (MVP)
+
+Examples:
+	•	AWS Key
+	•	OpenAI key
+	•	JWT
+	•	Email
+	•	Phone
+	•	IP address
+	•	DB connection string
+
+⸻
+
+Risk Engine Logic (simplified)
+
+
+score = base_severity + confidence + context_weight
+
+if score > threshold_high → HIGH
+if score > threshold_medium → MEDIUM
+else → LOW
+
+Sanitization Examples
+
+Input
+Output
+AKIA…
+AWS_KEY_REDACTED
+john@gmail.com
+user@example.com
+192.168.1.1
+INTERNAL_IP
+
+
+Logging Schema
+
+{
+  id,
+  timestamp,
+  file_type,
+  detections: [type],
+  risk_level,
+  user_action,
+  sanitized: true/false,
+  override_reason
+}
+
+
+⸻
+
+Performance Strategy
+	•	async scanning
+	•	debounce input
+	•	only scan changed text
+	•	avoid full file scans
+
+⸻
+
+🤖 3. CLAUDE CODE BUILD PROMPT
+
+Use this EXACTLY in Claude Code.
+
+
+You are building a production-ready VS Code extension called "PromptShield" (AI Interaction Firewall).
+
+GOAL:
+Create an IDE plugin that detects sensitive data before it is sent to AI assistants, suggests sanitized versions, and logs user decisions.
+
+-----------------------------------
+
+STEP 1: PROJECT SETUP
+
+- Initialize a VS Code extension using TypeScript
+- Setup folder structure:
+
+src/
+  extension.ts
+  interceptors/
+  detection/
+  risk/
+  sanitization/
+  policy/
+  ui/
+  logging/
+  utils/
+
+- Ensure extension activates on:
+  - text change
+  - command execution
+  - copy/paste events
+
+-----------------------------------
+
+STEP 2: DETECTION ENGINE
+
+Create regex-based detectors for:
+
+- AWS keys
+- OpenAI keys
+- JWT tokens
+- Emails
+- Phone numbers
+- IP addresses
+- DB connection strings
+
+Return structured output:
+{
+  type,
+  match,
+  confidence,
+  position
+}
+
+-----------------------------------
+
+STEP 3: RISK ENGINE
+
+Implement risk scoring:
+
+Inputs:
+- detection type
+- confidence
+- context
+
+Output:
+LOW / MEDIUM / HIGH
+
+Rules:
+- credentials = HIGH
+- PII = MEDIUM
+- generic patterns = LOW
+
+-----------------------------------
+
+STEP 4: SANITIZATION ENGINE
+
+Implement transformations:
+
+- Replace detected values with placeholders
+- Maintain code structure
+- Return sanitized version of input
+
+-----------------------------------
+
+STEP 5: UI LAYER
+
+Create modal popup:
+
+- Show detected items
+- Show risk level
+- Show recommended action
+
+Buttons:
+- Send Sanitized
+- Allow Once
+- Cancel
+
+-----------------------------------
+
+STEP 6: INTERCEPTION
+
+Intercept:
+
+1. Clipboard copy
+2. Clipboard paste
+3. Command execution (AI-related best effort)
+
+Run detection before allowing action.
+
+-----------------------------------
+
+STEP 7: LOGGING
+
+Store events locally (JSON or SQLite):
+
+Log:
+- timestamp
+- detections
+- risk level
+- user action
+- sanitized flag
+
+-----------------------------------
+
+STEP 8: PERFORMANCE
+
+- Use async processing
+- Debounce detection
+- Avoid blocking UI thread
+
+-----------------------------------
+
+STEP 9: TESTING
+
+- Test with sample secrets
+- Test large files
+- Ensure no noticeable latency
+
+-----------------------------------
+
+STEP 10: OUTPUT
+
+- Fully working VS Code extension
+- Clean modular code
+- README with setup instructions
+
+-----------------------------------
+
+IMPORTANT:
+
+- Do NOT use external APIs
+- Everything must run locally
+- Focus on reliability and UX
+- Keep detection fast (<50ms)
+
+⚡ Final Thought
+
+What you have now is no longer just:
+
+“a plugin idea”
+
+This is:
+	•	a developer security product
+	•	a real enterprise use case
+	•	something that can become:
+	•	open source traction
+	•	conference talks
+
+
+
